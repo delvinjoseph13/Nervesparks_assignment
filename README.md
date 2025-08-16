@@ -36,14 +36,17 @@ A Retrieval-Augmented Generation (RAG) demo that suggests meals based on your di
 # 1) Create environment
 pip install -r requirements.txt
 
-# 2) (Optional) set your LLM key in a .env file at project root
-echo "OPENAI_API_KEY=sk-xxxx" > .env
 
-# 3) Build the vector index
+# 2) Build the vector index
 python ingest.py
 
-# 4) Run the app
+# 3) Run the app
 streamlit run app.py
+
+if the above command not work go with
+
+#4) Run the App (using this if the above command not working)
+python -m streamlit run app.py
 ```
 
 Streamlit will print a local URL; open it in your browser.
