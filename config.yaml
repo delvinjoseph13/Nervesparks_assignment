@@ -1,0 +1,35 @@
+# Embeddings & VectorDB
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+chroma_path: ./chroma
+collection_name: recipes
+
+# Retrieval
+top_k: 8
+rerank_weight_similarity: 0.5   # base semantic similarity
+rerank_weight_constraints: 0.3  # dietary & health constraints satisfaction
+rerank_weight_goals: 0.2        # nutrition goal closeness
+
+# Defaults for goals (per-meal)
+default_goals:
+  calories: 550
+  protein_g: 30
+  fat_g: 20
+  carbs_g: 60
+  sodium_mg: 800
+
+# Health condition thresholds (per-meal rough targets)
+conditions:
+  diabetes:
+    max_net_carbs_g: 45
+    prefer_fiber_g: 7
+  hypertension:
+    max_sodium_mg: 700
+  ckd:
+    max_protein_g: 35   # very rough illustrative constraints
+    max_potassium_mg: 800
+
+# Known diets
+diets: [vegan, vegetarian, gluten-free, dairy-free, egg-free, nut-free]
+
+# Supported allergies
+allergies: [peanut, tree-nut, dairy, egg, soy, shellfish, fish, gluten, sesame]
